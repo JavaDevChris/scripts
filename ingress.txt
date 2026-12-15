@@ -1,0 +1,83 @@
+NAME                        CLASS    HOSTS   ADDRESS   PORTS   AGE
+ciq-appfoundation-ingress   <none>   *                 80      3h50m
+ciq-host-ingress            <none>   *                 80      3h50m
+ciq-sandbox-ingress         <none>   *                 80      3h50m
+
+
+545:kind: Ingress
+546-metadata:
+547-  name: ciq-appfoundation-ingress
+548-  namespace: ciq
+549-  annotations:
+550-    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+551-    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+552-    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+553-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+554-spec:
+555-  rules:
+556-    - http:
+557-        paths:
+558-          # START: base_layout
+559-          - path: /mfe/base-layout
+560-            pathType: Prefix
+561-            backend:
+562-              service:
+563-                name: base-layout-service
+564-                port:
+565-                  number: 4228
+566-          # END: base_layout
+567-
+568-          # START: minimap
+569-          - path: /mfe/minimap
+570-            pathType: Prefix
+--
+590:kind: Ingress
+591-metadata:
+592-  name: ciq-host-ingress
+593-  namespace: ciq
+594-  annotations:
+595-    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+596-    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+597-    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+598-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+599-spec:
+600-  rules:
+601-    - http:
+602-        paths:
+603-          - path: /
+604-            pathType: Prefix
+605-            backend:
+606-              service:
+607-                name: host-service
+608-                port:
+609-                  number: 7500
+610-          - path: /configurations
+611-            pathType: Prefix
+612-            backend:
+613-              service:
+614-                name: host-service
+615-                port:
+--
+620:kind: Ingress
+621-metadata:
+622-  name: ciq-sandbox-ingress
+623-  namespace: ciq
+624-  annotations:
+625-    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+626-    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+627-    nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+628-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+629-spec:
+630-  rules:
+631-    - http:
+632-        paths:
+633-          # START: sandbox
+634-          - path: /mfe/sandbox
+635-            pathType: Prefix
+636-            backend:
+637-              service:
+638-                name: sandbox-service
+639-                port:
+640-                  number: 4227
+641-          # END: sandbox
+642-
